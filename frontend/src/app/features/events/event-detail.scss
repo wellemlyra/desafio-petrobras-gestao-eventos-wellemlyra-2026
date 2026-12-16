@@ -33,34 +33,6 @@
   gap: 0.75rem 0.5rem;
 }
 
-.back {
-  margin-bottom: 0;
-  padding: 0.25rem 0.35rem;
-  margin-left: -0.35rem;
-  color: #52685e;
-  font-size: 0.8rem;
-  font-weight: 600;
-  line-height: 1.2;
-  border-radius: 6px;
-  transition: color 140ms ease, background-color 140ms ease;
-}
-
-.back mat-icon {
-  width: 0.95rem;
-  height: 0.95rem;
-  font-size: 0.95rem;
-}
-
-.back:hover {
-  color: var(--forest-deep);
-  background: rgba(11, 110, 79, 0.1);
-}
-
-.back:focus-visible {
-  outline: 2px solid var(--forest);
-  outline-offset: 2px;
-}
-
 .detail-heading h1 {
   margin: 0;
   min-width: 0;

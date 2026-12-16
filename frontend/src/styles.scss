@@ -402,16 +402,32 @@ mat-icon {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  margin-bottom: 0.55rem;
-  color: var(--forest);
+  margin-bottom: 0;
+  margin-left: -0.35rem;
+  padding: 0.25rem 0.35rem;
+  border-radius: 6px;
+  color: #52685e;
+  font-size: 0.8rem;
   font-weight: 600;
+  line-height: 1.2;
   text-decoration: none;
+  transition: color 140ms ease, background-color 140ms ease;
 }
 
 .back mat-icon {
-  width: 1.15rem;
-  height: 1.15rem;
-  font-size: 1.15rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  font-size: 0.95rem;
+}
+
+.back:hover {
+  color: var(--forest-deep);
+  background: rgba(11, 110, 79, 0.1);
+}
+
+.back:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
 }
 
 @media (min-width: 800px) {
