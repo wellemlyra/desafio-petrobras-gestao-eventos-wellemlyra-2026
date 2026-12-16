@@ -60,15 +60,27 @@ A atualização envia a `version` lida antes. Se outra operação já gravou o e
 
 `DELETE /api/events/{id}` marca a linha e não executa `DELETE` SQL. Evento removido responde `404` na consulta, igual a um id inexistente.
 
-## Subir com Docker
+## Clonar e executar com Docker
 
-Na raiz do repositório:
+Este é o caminho recomendado para avaliar o projeto. Requer Git e Docker Desktop com o mecanismo de containers Linux e Docker Compose v2 em execução. Java, Maven, Node.js e PostgreSQL não precisam ser instalados no computador: as imagens Docker fornecem esses serviços e ferramentas.
 
-```bash
-docker compose up --build
+No PowerShell do Windows:
+
+```powershell
+git clone https://github.com/wellemlyra/desafio-petrobras-gestao-eventos-wellemlyra-2026.git
+cd desafio-petrobras-gestao-eventos-wellemlyra-2026
+Copy-Item .env.example .env
+docker compose up --build -d
+docker compose ps
 ```
 
-Copie `.env.example` para `.env` antes de subir o Compose. O arquivo `.env` local não é versionado.
+No macOS ou Linux, use os mesmos comandos, trocando a cópia do arquivo por:
+
+```bash
+cp .env.example .env
+```
+
+Espere os serviços `db`, `backend` e `frontend` aparecerem como `healthy` ou `running` em `docker compose ps`. Na primeira execução, o Docker baixa imagens e compila os projetos; isso pode levar alguns minutos. Abra então:
 
 | Serviço | Endereço |
 | --- | --- |
@@ -79,14 +91,44 @@ Copie `.env.example` para `.env` antes de subir o Compose. O arquivo `.env` loca
 
 O Nginx do frontend também encaminha `/api` e o Swagger, então a documentação fica em http://localhost/swagger-ui.html.
 
+Para acompanhar a inicialização ou diagnosticar falhas:
+
+```bash
+docker compose logs -f
+```
+
+Para parar os containers mantendo os dados do banco:
+
+```bash
+docker compose down
+```
+
 ## Subir sem Docker
 
-É preciso um PostgreSQL com o banco `gestao_eventos` e usuário `eventos`. Os padrões estão em `backend/src/main/resources/application.yml`.
+Este modo requer Java 21, Node.js 22 e npm. Também é necessário um PostgreSQL com o banco `gestao_eventos` e usuário `eventos`; os padrões estão em `backend/src/main/resources/application.yml`.
+
+No PowerShell, em um terminal para o backend:
+
+```powershell
+Set-Location backend
+.\mvnw.cmd test
+.\mvnw.cmd spring-boot:run
+```
+
+Em outro terminal, na raiz do repositório:
+
+```powershell
+Set-Location frontend
+npm ci
+npm start
+```
+
+No macOS/Linux, use `./mvnw` no lugar de `mvnw.cmd`.
 
 ```bash
 cd backend
-mvn test
-mvn spring-boot:run
+./mvnw test
+./mvnw spring-boot:run
 ```
 
 Em outro terminal:
@@ -129,8 +171,10 @@ Backend, com H2 em memória e a mesma migration Flyway:
 
 ```bash
 cd backend
-mvn test
+./mvnw test
 ```
+
+No PowerShell do Windows, use `cd backend; .\mvnw.cmd test`.
 
 Há testes da entidade, do serviço (criação, consulta ausente, remoção lógica e página) e um teste de integração que percorre criar, alterar, conflito de versão, listar e excluir sem apagar a linha.
 
@@ -138,8 +182,11 @@ Frontend:
 
 ```bash
 cd frontend
+npm ci
 npm test
 ```
+
+O build de produção pode ser verificado com `npm run build`.
 
 ## Decisões
 
@@ -150,6 +197,18 @@ npm test
 - O Angular 22 sobe sem Zone.js. O estado que a tela lê fica em signals, então a view atualiza quando a API responde.
 - Formulário reativo, com as mesmas regras da API e as mensagens de campo devolvidas pelo backend.
 - A interface fala com a API por URL relativa `/api`. Em desenvolvimento o proxy do Angular faz o encaminhamento. No Compose, o Nginx faz.
+
+## Fluxo Git
+
+O desafio permite Pull Requests imaginários. Para registrar esse fluxo, o repositório mantém uma branch por etapa e documenta os PRs simulados; os commits correspondentes já estão integrados à `main`:
+
+| Branch | Entrega simulada | Commit |
+| --- | --- | --- |
+| `chore/infra-docker` | Estrutura, banco e Docker Compose | `831e91f` |
+| `feat/api-eventos` | API Spring Boot, persistência e testes | `539f0e3` |
+| `feat/frontend-eventos` | Interface Angular e rotas | `d951efb` |
+
+As mensagens seguem Conventional Commits (`chore`, `feat`).
 
 ## Envio para code review
 
