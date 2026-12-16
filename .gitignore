@@ -1,0 +1,18 @@
+Desafio Técnico - Java - Petrobras.pdf
+
+.idea/
+.vscode/
+*.iml
+*.log
+
+backend/target/
+
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/coverage/
+
+# Local environment secrets
+.env
+!.env.example
+
