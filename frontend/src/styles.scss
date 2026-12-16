@@ -67,6 +67,11 @@ a {
   color: inherit;
 }
 
+textarea,
+.mat-mdc-form-field textarea.mat-mdc-input-element {
+  resize: none;
+}
+
 .skip {
   position: absolute;
   left: 1rem;
