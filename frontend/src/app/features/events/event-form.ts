@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, ElementRef, inject, signal, ViewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -17,6 +17,8 @@ import { futureOrPresent } from './future-or-present';
   styleUrl: './event-form.scss',
 })
 export class EventForm {
+  @ViewChild('eventDateTimeInput') private dateTimeInput?: ElementRef<HTMLInputElement>;
+
   private readonly api = inject(EventApiService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -93,6 +95,19 @@ export class EventForm {
       return String(control.getError('server'));
     }
     return null;
+  }
+
+  protected openDateTimePicker(): void {
+    const input = this.dateTimeInput?.nativeElement;
+    if (!input) {
+      return;
+    }
+    input.focus();
+    if (typeof input.showPicker === 'function') {
+      input.showPicker();
+    } else {
+      input.click();
+    }
   }
 
   submit(): void {

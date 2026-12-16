@@ -1,13 +1,15 @@
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
 <div class="shell">
   <header class="topbar">
-    <a class="brand" routerLink="/events">
-      <span class="brand-mark" aria-hidden="true">GE</span>
-      <span>
-        <strong>Gestão de Eventos</strong>
-        <small>Cadastro e acompanhamento</small>
-      </span>
-    </a>
+    <div class="topbar-inner">
+      <a class="brand" routerLink="/events">
+        <span class="brand-mark" aria-hidden="true">GE</span>
+        <span>
+          <strong>Gestão de Eventos</strong>
+          <small>Cadastro e acompanhamento</small>
+        </span>
+      </a>
+    </div>
   </header>
   @if (loading.active()) {
     <mat-progress-bar mode="indeterminate" aria-label="Carregando"></mat-progress-bar>

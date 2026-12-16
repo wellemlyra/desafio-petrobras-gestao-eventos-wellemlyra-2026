@@ -22,3 +22,18 @@
 .form-actions .save-button {
   --mdc-filled-button-container-shape: 12px;
 }
+
+.date-time-picker {
+  color: #63786e;
+  border-radius: 8px;
+}
+
+.date-time-picker:hover {
+  color: var(--forest-deep);
+  background: rgba(11, 110, 79, 0.08);
+}
+
+.date-time-picker:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 1px;
+}

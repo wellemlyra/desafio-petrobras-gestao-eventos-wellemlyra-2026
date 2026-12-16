@@ -33,7 +33,16 @@
 
     <mat-form-field appearance="outline" floatLabel="always">
       <mat-label>Data e hora</mat-label>
-      <input matInput type="datetime-local" step="60" formControlName="eventDateTime" [min]="minDateTime">
+      <input #eventDateTimeInput matInput type="datetime-local" step="60" formControlName="eventDateTime" [min]="minDateTime">
+      <button
+        class="date-time-picker"
+        matIconButton
+        matSuffix
+        type="button"
+        aria-label="Abrir seletor de data e hora"
+        (click)="openDateTimePicker()">
+        <mat-icon aria-hidden="true">calendar_month</mat-icon>
+      </button>
       @if (fieldMessage('eventDateTime'); as message) {
         <mat-error>{{ message }}</mat-error>
       }

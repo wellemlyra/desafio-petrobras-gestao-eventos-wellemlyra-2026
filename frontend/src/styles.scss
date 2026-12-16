@@ -87,13 +87,19 @@ a {
 }
 
 .topbar {
-  display: flex;
-  align-items: center;
   min-height: 4.75rem;
-  padding: 0.8rem max(1rem, calc((100vw - var(--content-max-width)) / 2));
+  padding: 0.8rem 1rem;
   background: var(--forest-deep);
   color: #f4fbf7;
   box-shadow: 0 3px 14px rgba(8, 61, 46, 0.12);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  width: min(var(--content-max-width), 100%);
+  min-height: 3.15rem;
+  margin-inline: auto;
 }
 
 .brand {
