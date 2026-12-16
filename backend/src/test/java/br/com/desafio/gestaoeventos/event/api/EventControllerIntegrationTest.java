@@ -45,9 +45,11 @@ class EventControllerIntegrationTest {
     @Test
     void createsUpdatesListsAndSoftDeletesAnEvent() throws Exception {
         String createdBody = mockMvc.perform(post("/api/events")
+                        .header("Origin", "http://localhost:4200")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(eventJson("Oficina de arquitetura", "Revisão do desenho", "Auditório 2")))
                 .andExpect(status().isCreated())
+                .andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:4200"))
                 .andExpect(header().string("Location", org.hamcrest.Matchers.containsString("/api/events/")))
                 .andExpect(jsonPath("$.title").value("Oficina de arquitetura"))
                 .andExpect(jsonPath("$.createdAt").isNotEmpty())
