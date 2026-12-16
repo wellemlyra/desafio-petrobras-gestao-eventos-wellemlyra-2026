@@ -91,6 +91,8 @@ Espere os serviços `db`, `backend` e `frontend` aparecerem como `healthy` ou `r
 
 O Nginx do frontend também encaminha `/api` e o Swagger, então a documentação fica em http://localhost/swagger-ui.html.
 
+Se uma dessas portas já estiver ocupada, altere no `.env` apenas a porta do host: `FRONTEND_PORT`, `BACKEND_PORT` ou `POSTGRES_PORT`. Por exemplo, `FRONTEND_PORT=8081` publica a interface em `http://localhost:8081`; a porta interna de cada container permanece a mesma.
+
 Para acompanhar a inicialização ou diagnosticar falhas:
 
 ```bash
