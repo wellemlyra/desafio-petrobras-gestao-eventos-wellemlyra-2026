@@ -4,33 +4,58 @@
   <p class="status" role="status">Carregando evento.</p>
 } @else if (event(); as current) {
   <article class="panel detail">
-    <header class="detail-heading">
-      <div>
-        <p class="eyebrow">{{ current.eventDateTime | eventDate }}</p>
-        <h1>{{ current.title }}</h1>
-      </div>
+    <section class="detail-main" aria-labelledby="event-title">
+      <header class="detail-heading">
+        <span class="event-status" [class.past]="eventStatus(current.eventDateTime) === 'Data passada'">
+          {{ eventStatus(current.eventDateTime) }}
+        </span>
+        <h1 id="event-title">{{ current.title }}</h1>
+      </header>
+
+      <dl class="event-facts" aria-label="Informações do evento">
+        <div class="event-fact">
+          <mat-icon aria-hidden="true">calendar_month</mat-icon>
+          <div>
+            <dt>Data</dt>
+            <dd>{{ formatDate(current.eventDateTime) }}</dd>
+          </div>
+        </div>
+        <div class="event-fact">
+          <mat-icon aria-hidden="true">schedule</mat-icon>
+          <div>
+            <dt>Horário</dt>
+            <dd>{{ formatTime(current.eventDateTime) }}</dd>
+          </div>
+        </div>
+        <div class="event-fact">
+          <mat-icon aria-hidden="true">place</mat-icon>
+          <div>
+            <dt>Local</dt>
+            <dd>{{ current.location }}</dd>
+          </div>
+        </div>
+      </dl>
+
+      <p class="description">{{ current.description || 'Sem descrição.' }}</p>
+    </section>
+
+    <aside class="detail-sidebar" aria-label="Ações do evento">
       <div class="detail-actions">
-        <a matButton="outlined" [routerLink]="['/events', current.id, 'edit']">Editar</a>
-        <button matButton="filled" type="button" (click)="confirmDelete()">Excluir</button>
+        <a matButton="filled" [routerLink]="['/events', current.id, 'edit']">
+          <mat-icon aria-hidden="true">edit</mat-icon>
+          Editar evento
+        </a>
+        <button class="delete-action" matButton type="button" (click)="confirmDelete()">
+          <mat-icon aria-hidden="true">delete</mat-icon>
+          Excluir evento
+        </button>
       </div>
-    </header>
+    </aside>
 
-    <p class="location-line">
-      <mat-icon aria-hidden="true">place</mat-icon>
-      {{ current.location }}
-    </p>
-    <p class="description">{{ current.description || 'Sem descrição.' }}</p>
-
-    <dl class="meta">
-      <div>
-        <dt>Criado em</dt>
-        <dd>{{ current.createdAt | eventDate }}</dd>
-      </div>
-      <div>
-        <dt>Atualizado em</dt>
-        <dd>{{ current.updatedAt | eventDate }}</dd>
-      </div>
-    </dl>
+    <footer class="meta" aria-label="Histórico do evento">
+      <p><span>Criado em</span><time>{{ current.createdAt | eventDate }}</time></p>
+      <p><span>Última atualização</span><time>{{ current.updatedAt | eventDate }}</time></p>
+    </footer>
   </article>
 } @else if (missing()) {
   <app-empty-state title="Evento não encontrado" [message]="error() || 'Ele pode ter sido excluído.'">

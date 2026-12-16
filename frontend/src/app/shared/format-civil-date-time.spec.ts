@@ -1,4 +1,10 @@
-import { formatCivilDateTime, toApiDateTime, toDateTimeLocal } from './format-civil-date-time';
+import {
+  formatCivilDate,
+  formatCivilDateTime,
+  formatCivilTime,
+  toApiDateTime,
+  toDateTimeLocal,
+} from './format-civil-date-time';
 
 describe('formatCivilDateTime', () => {
   it('shows the civil date without shifting the clock', () => {
@@ -18,5 +24,10 @@ describe('date payload helpers', () => {
 
   it('keeps the first sixteen characters of an API date', () => {
     expect(toDateTimeLocal('2026-12-20T14:30:00.230')).toBe('2026-12-20T14:30');
+  });
+
+  it('formats the event date and time separately for the detail view', () => {
+    expect(formatCivilDate('2026-12-16T19:55:00')).toBe('16 dez. 2026');
+    expect(formatCivilTime('2026-12-16T19:55:00')).toBe('19:55');
   });
 });

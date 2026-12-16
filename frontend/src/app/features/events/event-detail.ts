@@ -9,6 +9,7 @@ import { ApiProblemError } from '../../core/api-problem';
 import { EventApiService } from '../../core/event-api.service';
 import { EventItem } from '../../core/models/event.model';
 import { ConfirmDialog, ConfirmDialogData } from '../../shared/confirm-dialog';
+import { formatCivilDate, formatCivilTime } from '../../shared/format-civil-date-time';
 
 @Component({
   selector: 'app-event-detail',
@@ -29,6 +30,12 @@ export class EventDetail {
   protected readonly loading = signal(true);
   protected readonly error = signal<string | null>(null);
   protected readonly missing = signal(false);
+  protected readonly formatDate = formatCivilDate;
+  protected readonly formatTime = formatCivilTime;
+
+  protected eventStatus(dateTime: string): 'Agendado' | 'Data passada' {
+    return new Date(dateTime).getTime() >= Date.now() ? 'Agendado' : 'Data passada';
+  }
 
   constructor() {
     combineLatest([this.route.paramMap, this.retry$.pipe(startWith(undefined))])
