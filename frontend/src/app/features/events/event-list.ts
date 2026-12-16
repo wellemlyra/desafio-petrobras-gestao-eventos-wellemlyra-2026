@@ -28,7 +28,7 @@ export class EventList {
   private readonly snackBar = inject(MatSnackBar);
   private readonly refresh$ = new Subject<void>();
 
-  protected readonly columns = ['when', 'title', 'location', 'actions'];
+  protected readonly columns = ['when', 'title', 'location', 'status', 'actions'];
   protected readonly pageSizes = PAGE_SIZES;
   protected readonly events = signal<EventItem[]>([]);
   protected readonly total = signal(0);
@@ -80,6 +80,10 @@ export class EventList {
 
   protected countLabel(): string {
     return this.total() === 1 ? '1 evento' : `${this.total()} eventos`;
+  }
+
+  protected eventStatus(dateTime: string): 'Agendado' | 'Concluído' {
+    return new Date(dateTime).getTime() >= Date.now() ? 'Agendado' : 'Concluído';
   }
 
   protected retry(): void {

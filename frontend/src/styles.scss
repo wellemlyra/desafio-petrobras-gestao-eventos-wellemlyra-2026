@@ -200,21 +200,83 @@ table {
 }
 
 .mat-column-when {
-  width: 17rem;
+  width: 15rem;
+}
+
+.mat-column-status {
+  width: 9rem;
 }
 
 .mat-column-actions {
-  width: 4.5rem;
+  width: 4rem;
 }
 
-.actions-heading,
+.actions-heading {
+  text-align: right;
+}
+
 .actions-cell {
-  text-align: center;
+  text-align: right;
   white-space: nowrap;
 }
 
 .mat-mdc-cell.actions-cell {
-  padding-inline: 0.25rem;
+  padding-right: 0.75rem;
+  padding-left: 0.25rem;
+}
+
+.event-row:hover {
+  background: #f7faf8;
+}
+
+.event-title-link {
+  color: var(--forest-deep);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.event-title-link:hover {
+  color: var(--forest);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.event-title-link:focus-visible {
+  border-radius: 3px;
+  outline: 2px solid var(--forest);
+  outline-offset: 3px;
+}
+
+.event-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.65rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: #e8f4ed;
+  color: #176443;
+  font-size: 0.83rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.event-status.completed {
+  background: #eef0f2;
+  color: #58636b;
+}
+
+.new-event-button {
+  --mdc-filled-button-container-shape: 10px;
+  border-radius: 10px;
+}
+
+.table-wrap .mat-mdc-paginator {
+  min-height: 56px;
+}
+
+.table-wrap .mat-mdc-paginator .mat-mdc-form-field-infix {
+  min-height: 36px;
+  padding-block: 6px;
 }
 
 .mat-mdc-header-cell,
