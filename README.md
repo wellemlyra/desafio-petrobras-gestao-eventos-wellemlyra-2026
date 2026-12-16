@@ -209,6 +209,7 @@ O desafio permite Pull Requests imaginários. Para registrar esse fluxo, o repos
 | `chore/infra-docker` | Estrutura, banco e Docker Compose | `831e91f` |
 | `feat/api-eventos` | API Spring Boot, persistência e testes | `539f0e3` |
 | `feat/frontend-eventos` | Interface Angular e rotas | `d951efb` |
+| `fix/cors-origem` | Libera a origem da interface na porta configurada | `217cc70` |
 
 As mensagens seguem Conventional Commits (`chore`, `feat`).
 
