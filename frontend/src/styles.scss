@@ -165,13 +165,37 @@ a {
 
 table {
   width: 100%;
+  min-width: 44rem;
+  table-layout: fixed;
 }
 
-.actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.15rem;
+.mat-column-when {
+  width: 17rem;
+}
+
+.mat-column-actions {
+  width: 4.5rem;
+}
+
+.actions-heading,
+.actions-cell {
+  text-align: center;
   white-space: nowrap;
+}
+
+.mat-mdc-cell.actions-cell {
+  padding-inline: 0.25rem;
+}
+
+.mat-mdc-header-cell,
+.mat-mdc-cell {
+  padding-inline: 1rem;
+  vertical-align: middle;
+}
+
+mat-icon {
+  font-family: 'Material Icons';
+  font-feature-settings: 'liga';
 }
 
 .form-grid {

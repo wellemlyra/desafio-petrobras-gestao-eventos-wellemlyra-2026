@@ -44,17 +44,29 @@
       </ng-container>
 
       <ng-container matColumnDef="actions">
-        <th mat-header-cell *matHeaderCellDef class="actions">Ações</th>
-        <td mat-cell *matCellDef="let event" class="actions">
-          <a matIconButton [routerLink]="['/events', event.id]" [attr.aria-label]="'Ver ' + event.title" matTooltip="Ver detalhes">
-            <mat-icon>visibility</mat-icon>
-          </a>
-          <a matIconButton [routerLink]="['/events', event.id, 'edit']" [attr.aria-label]="'Editar ' + event.title" matTooltip="Editar">
-            <mat-icon>edit</mat-icon>
-          </a>
-          <button matIconButton type="button" [attr.aria-label]="'Excluir ' + event.title" matTooltip="Excluir" (click)="confirmDelete(event)">
-            <mat-icon>delete</mat-icon>
+        <th mat-header-cell *matHeaderCellDef class="actions-heading">Ações</th>
+        <td mat-cell *matCellDef="let event" class="actions-cell">
+          <button
+            matIconButton
+            type="button"
+            [matMenuTriggerFor]="eventActions"
+            [attr.aria-label]="'Ações para ' + event.title">
+            <mat-icon>more_vert</mat-icon>
           </button>
+          <mat-menu #eventActions="matMenu">
+            <a mat-menu-item [routerLink]="['/events', event.id]">
+              <mat-icon>visibility</mat-icon>
+              <span>Ver detalhes</span>
+            </a>
+            <a mat-menu-item [routerLink]="['/events', event.id, 'edit']">
+              <mat-icon>edit</mat-icon>
+              <span>Editar</span>
+            </a>
+            <button mat-menu-item type="button" (click)="confirmDelete(event)">
+              <mat-icon>delete</mat-icon>
+              <span>Excluir</span>
+            </button>
+          </mat-menu>
         </td>
       </ng-container>
 
