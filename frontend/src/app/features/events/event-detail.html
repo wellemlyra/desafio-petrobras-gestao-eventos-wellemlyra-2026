@@ -1,0 +1,49 @@
+<a class="back" routerLink="/events">Voltar para a lista</a>
+
+@if (loading()) {
+  <p class="status" role="status">Carregando evento.</p>
+} @else if (event(); as current) {
+  <article class="panel detail">
+    <header class="detail-heading">
+      <div>
+        <p class="eyebrow">{{ current.eventDateTime | eventDate }}</p>
+        <h1>{{ current.title }}</h1>
+      </div>
+      <div class="detail-actions">
+        <a matButton="outlined" [routerLink]="['/events', current.id, 'edit']">Editar</a>
+        <button matButton="filled" type="button" (click)="confirmDelete()">Excluir</button>
+      </div>
+    </header>
+
+    <p class="location-line">
+      <mat-icon aria-hidden="true">place</mat-icon>
+      {{ current.location }}
+    </p>
+    <p class="description">{{ current.description || 'Sem descrição.' }}</p>
+
+    <dl class="meta">
+      <div>
+        <dt>Criado em</dt>
+        <dd>{{ current.createdAt | eventDate }}</dd>
+      </div>
+      <div>
+        <dt>Atualizado em</dt>
+        <dd>{{ current.updatedAt | eventDate }}</dd>
+      </div>
+    </dl>
+  </article>
+} @else if (missing()) {
+  <app-empty-state title="Evento não encontrado" [message]="error() || 'Ele pode ter sido excluído.'">
+    <a matButton="filled" routerLink="/events">Voltar para a lista</a>
+  </app-empty-state>
+} @else if (error()) {
+  <p class="banner" role="alert">{{ error() }}</p>
+  <div class="detail-actions">
+    <button matButton="outlined" type="button" (click)="retry()">Tentar de novo</button>
+    <a matButton routerLink="/events">Voltar para a lista</a>
+  </div>
+} @else {
+  <app-empty-state title="Evento não encontrado" message="Ele pode ter sido excluído.">
+    <a matButton="filled" routerLink="/events">Voltar para a lista</a>
+  </app-empty-state>
+}

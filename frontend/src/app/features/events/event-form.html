@@ -1,0 +1,63 @@
+<a class="back" routerLink="/events">Voltar para a lista</a>
+
+<header class="page-heading">
+  <div>
+    <p class="eyebrow">{{ eventId == null ? 'Cadastro' : 'Edição' }}</p>
+    <h1>{{ eventId == null ? 'Novo evento' : 'Editar evento' }}</h1>
+  </div>
+</header>
+
+@if (loading()) {
+  <p class="status" role="status">Carregando evento.</p>
+} @else if (missing()) {
+  <app-empty-state title="Evento não encontrado" [message]="banner() || 'Ele pode ter sido excluído.'">
+    <a matButton="filled" routerLink="/events">Voltar para a lista</a>
+  </app-empty-state>
+} @else {
+  @if (banner()) {
+    <p class="banner" role="alert">{{ banner() }}</p>
+  }
+
+  <form class="panel form-grid" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <mat-form-field appearance="outline" class="span-2">
+      <mat-label>Título</mat-label>
+      <input matInput formControlName="title" maxlength="100" autocomplete="off">
+      <mat-hint align="end">{{ form.controls.title.value.length }}/100</mat-hint>
+      @if (fieldMessage('title'); as message) {
+        <mat-error>{{ message }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Data e hora</mat-label>
+      <input matInput type="datetime-local" formControlName="eventDateTime" [min]="minDateTime">
+      @if (fieldMessage('eventDateTime'); as message) {
+        <mat-error>{{ message }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Local</mat-label>
+      <input matInput formControlName="location" maxlength="200" autocomplete="off">
+      @if (fieldMessage('location'); as message) {
+        <mat-error>{{ message }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="span-2">
+      <mat-label>Descrição</mat-label>
+      <textarea matInput formControlName="description" rows="5" maxlength="1000"></textarea>
+      <mat-hint align="end">{{ form.controls.description.value.length }}/1000</mat-hint>
+      @if (fieldMessage('description'); as message) {
+        <mat-error>{{ message }}</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="form-actions span-2">
+      <a matButton routerLink="/events">Cancelar</a>
+      <button matButton="filled" type="submit" [disabled]="saving()">
+        {{ saving() ? 'Salvando...' : 'Salvar' }}
+      </button>
+    </div>
+  </form>
+}
