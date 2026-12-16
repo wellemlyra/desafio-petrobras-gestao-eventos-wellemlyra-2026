@@ -19,7 +19,7 @@
               <mat-icon aria-hidden="true">edit</mat-icon>
               Editar evento
             </a>
-            <button class="delete-action" matButton type="button" (click)="confirmDelete()">
+            <button class="delete-action" matButton="outlined" type="button" (click)="confirmDelete()">
               <mat-icon aria-hidden="true">delete</mat-icon>
               Excluir evento
             </button>
@@ -56,7 +56,9 @@
 
     <footer class="meta" aria-label="Histórico do evento">
       <p><span>Criado em</span><time>{{ current.createdAt | eventDate }}</time></p>
-      <p><span>Última atualização</span><time>{{ current.updatedAt | eventDate }}</time></p>
+      @if (current.updatedAt !== current.createdAt) {
+        <p><span>Última atualização</span><time>{{ current.updatedAt | eventDate }}</time></p>
+      }
     </footer>
   </article>
 } @else if (missing()) {
