@@ -96,8 +96,8 @@ export class EventList {
   protected confirmDelete(event: EventItem): void {
     const data: ConfirmDialogData = {
       title: 'Excluir evento',
-      message: `“${event.title}” sai da lista, mas o registro permanece no banco.`,
-      confirmLabel: 'Excluir',
+      message: `“${event.title}” deixará de aparecer na sua agenda. Deseja continuar?`,
+      confirmLabel: 'Excluir evento',
     };
     this.dialog
       .open(ConfirmDialog, { data, width: '28rem' })
