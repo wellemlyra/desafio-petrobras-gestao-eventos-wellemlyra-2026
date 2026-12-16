@@ -191,6 +191,7 @@ a {
 
 .table-wrap {
   overflow-x: auto;
+  border-radius: 12px;
 }
 
 table {
@@ -211,18 +212,22 @@ table {
   width: 4rem;
 }
 
-.actions-heading {
-  text-align: right;
+.actions-heading,
+.actions-cell {
+  text-align: center;
+  justify-content: center;
 }
 
 .actions-cell {
-  text-align: right;
   white-space: nowrap;
 }
 
 .mat-mdc-cell.actions-cell {
-  padding-right: 0.75rem;
-  padding-left: 0.25rem;
+  padding-inline: 0.25rem;
+}
+
+.actions-cell button[matIconButton] {
+  transform: translateX(0.5rem);
 }
 
 .event-row:hover {
@@ -265,9 +270,9 @@ table {
   color: #58636b;
 }
 
-.new-event-button {
-  --mdc-filled-button-container-shape: 10px;
-  border-radius: 10px;
+.page-heading a.new-event-button {
+  --mdc-filled-button-container-shape: 12px;
+  border-radius: 12px;
 }
 
 .table-wrap .mat-mdc-paginator {
@@ -275,8 +280,16 @@ table {
 }
 
 .table-wrap .mat-mdc-paginator .mat-mdc-form-field-infix {
-  min-height: 36px;
-  padding-block: 6px;
+  min-height: 32px;
+  padding-block: 4px;
+}
+
+.table-wrap .mat-mdc-paginator .mat-mdc-paginator-page-size-select {
+  --mdc-outlined-text-field-container-shape: 12px;
+}
+
+.table-wrap .mat-mdc-paginator .mat-mdc-paginator-page-size-select .mat-mdc-text-field-wrapper {
+  height: 36px;
 }
 
 .mat-mdc-header-cell,
