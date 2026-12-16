@@ -9,21 +9,21 @@
   <article class="panel detail">
     <section class="detail-main" aria-labelledby="event-title">
       <header class="detail-heading">
-        <div class="detail-title">
+        <h1 id="event-title">{{ current.title }}</h1>
+        <div class="detail-control-row">
           <span class="event-status" [class.past]="eventStatus(current.eventDateTime) === 'Data passada'">
             {{ eventStatus(current.eventDateTime) }}
           </span>
-          <h1 id="event-title">{{ current.title }}</h1>
-        </div>
-        <div class="detail-actions" aria-label="Ações do evento">
-          <a matButton="filled" [routerLink]="['/events', current.id, 'edit']">
-            <mat-icon aria-hidden="true">edit</mat-icon>
-            Editar evento
-          </a>
-          <button class="delete-action" matButton type="button" (click)="confirmDelete()">
-            <mat-icon aria-hidden="true">delete</mat-icon>
-            Excluir evento
-          </button>
+          <div class="detail-actions" aria-label="Ações do evento">
+            <a matButton="filled" [routerLink]="['/events', current.id, 'edit']">
+              <mat-icon aria-hidden="true">edit</mat-icon>
+              Editar evento
+            </a>
+            <button class="delete-action" matButton type="button" (click)="confirmDelete()">
+              <mat-icon aria-hidden="true">delete</mat-icon>
+              Excluir evento
+            </button>
+          </div>
         </div>
       </header>
 
