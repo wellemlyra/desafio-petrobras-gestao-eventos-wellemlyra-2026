@@ -46,7 +46,6 @@ services:
 
 networks:
   gestao-eventos:
-    name: gestao-eventos
     driver: bridge
 
 volumes:
