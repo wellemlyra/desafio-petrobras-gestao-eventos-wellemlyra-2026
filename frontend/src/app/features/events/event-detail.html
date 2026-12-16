@@ -9,10 +9,22 @@
   <article class="panel detail">
     <section class="detail-main" aria-labelledby="event-title">
       <header class="detail-heading">
-        <span class="event-status" [class.past]="eventStatus(current.eventDateTime) === 'Data passada'">
-          {{ eventStatus(current.eventDateTime) }}
-        </span>
-        <h1 id="event-title">{{ current.title }}</h1>
+        <div class="detail-title">
+          <span class="event-status" [class.past]="eventStatus(current.eventDateTime) === 'Data passada'">
+            {{ eventStatus(current.eventDateTime) }}
+          </span>
+          <h1 id="event-title">{{ current.title }}</h1>
+        </div>
+        <div class="detail-actions" aria-label="Ações do evento">
+          <a matButton="filled" [routerLink]="['/events', current.id, 'edit']">
+            <mat-icon aria-hidden="true">edit</mat-icon>
+            Editar evento
+          </a>
+          <button class="delete-action" matButton type="button" (click)="confirmDelete()">
+            <mat-icon aria-hidden="true">delete</mat-icon>
+            Excluir evento
+          </button>
+        </div>
       </header>
 
       <dl class="event-facts" aria-label="Informações do evento">
@@ -41,19 +53,6 @@
 
       <p class="description">{{ current.description || 'Sem descrição.' }}</p>
     </section>
-
-    <aside class="detail-sidebar" aria-label="Ações do evento">
-      <div class="detail-actions">
-        <a matButton="filled" [routerLink]="['/events', current.id, 'edit']">
-          <mat-icon aria-hidden="true">edit</mat-icon>
-          Editar evento
-        </a>
-        <button class="delete-action" matButton type="button" (click)="confirmDelete()">
-          <mat-icon aria-hidden="true">delete</mat-icon>
-          Excluir evento
-        </button>
-      </div>
-    </aside>
 
     <footer class="meta" aria-label="Histórico do evento">
       <p><span>Criado em</span><time>{{ current.createdAt | eventDate }}</time></p>
