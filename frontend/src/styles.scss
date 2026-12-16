@@ -312,7 +312,7 @@ mat-icon {
 
 .form-grid {
   display: grid;
-  gap: 0.25rem 1rem;
+  gap: 1.25rem 1rem;
   padding: 1.25rem;
 }
 
@@ -345,6 +345,9 @@ mat-icon {
 }
 
 .validation-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   margin: 0 0 0.75rem;
   padding: 0.65rem 0.9rem;
   border: 1px solid #f0d5d2;
@@ -352,6 +355,14 @@ mat-icon {
   background: #fff8f7;
   color: #713b35;
   font-size: 0.92rem;
+}
+
+.validation-summary-icon {
+  flex: 0 0 auto;
+  width: 1.15rem;
+  height: 1.15rem;
+  color: #8d2b2b;
+  font-size: 1.15rem;
 }
 
 .form-grid .mat-mdc-form-field-subscript-wrapper {

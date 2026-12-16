@@ -38,3 +38,18 @@
   outline: 2px solid var(--forest);
   outline-offset: 1px;
 }
+
+.error-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+}
+
+.field-counter {
+  flex: 0 0 auto;
+  color: #596d64;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}

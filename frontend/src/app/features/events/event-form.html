@@ -21,16 +21,25 @@
     <p class="banner" role="alert">{{ banner() }}</p>
   }
   @if (submitAttempted() && form.invalid) {
-    <p class="validation-summary" role="status">Revise os campos destacados antes de salvar.</p>
+    <p class="validation-summary" role="status">
+      <mat-icon class="validation-summary-icon" aria-hidden="true">error_outline</mat-icon>
+      <span>Revise os campos destacados antes de salvar.</span>
+    </p>
   }
 
   <form class="panel form-grid" [formGroup]="form" (ngSubmit)="submit()" novalidate>
     <mat-form-field appearance="outline" floatLabel="always" class="span-2">
       <mat-label>Título</mat-label>
       <input matInput formControlName="title" maxlength="100" autocomplete="off">
-      <mat-hint align="end">{{ form.controls.title.value.length }}/100</mat-hint>
       @if (fieldMessage('title'); as message) {
-        <mat-error>{{ message }}</mat-error>
+        <mat-error class="error-with-counter">
+          <span class="error-row">
+            <span>{{ message }}</span>
+            <span class="field-counter">{{ form.controls.title.value.length }}/100</span>
+          </span>
+        </mat-error>
+      } @else {
+        <mat-hint align="end">{{ form.controls.title.value.length }}/100</mat-hint>
       }
     </mat-form-field>
 
@@ -62,9 +71,15 @@
     <mat-form-field appearance="outline" floatLabel="always" class="span-2">
       <mat-label>Descrição</mat-label>
       <textarea matInput formControlName="description" rows="5" maxlength="1000"></textarea>
-      <mat-hint align="end">{{ form.controls.description.value.length }}/1000</mat-hint>
       @if (fieldMessage('description'); as message) {
-        <mat-error>{{ message }}</mat-error>
+        <mat-error class="error-with-counter">
+          <span class="error-row">
+            <span>{{ message }}</span>
+            <span class="field-counter">{{ form.controls.description.value.length }}/1000</span>
+          </span>
+        </mat-error>
+      } @else {
+        <mat-hint align="end">{{ form.controls.description.value.length }}/1000</mat-hint>
       }
     </mat-form-field>
 
