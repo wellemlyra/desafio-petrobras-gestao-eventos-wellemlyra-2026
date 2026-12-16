@@ -1,4 +1,7 @@
-<a class="back" routerLink="/events">Voltar para a lista</a>
+<a class="back" routerLink="/events">
+  <mat-icon aria-hidden="true">arrow_back</mat-icon>
+  Voltar para eventos
+</a>
 
 @if (loading()) {
   <p class="status" role="status">Carregando evento.</p>

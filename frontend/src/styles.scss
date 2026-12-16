@@ -323,11 +323,19 @@ mat-icon {
 }
 
 .back {
-  display: inline-block;
-  margin-bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.55rem;
   color: var(--forest);
   font-weight: 600;
   text-decoration: none;
+}
+
+.back mat-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  font-size: 1.15rem;
 }
 
 @media (min-width: 800px) {
