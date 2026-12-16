@@ -25,6 +25,7 @@ html {
 }
 
 :root {
+  --content-max-width: 1000px;
   --ink: #163028;
   --muted: #5c6f66;
   --line: #d5e2db;
@@ -89,7 +90,7 @@ a {
   display: flex;
   align-items: center;
   min-height: 4.75rem;
-  padding: 0.8rem max(1rem, calc((100vw - 1000px) / 2));
+  padding: 0.8rem max(1rem, calc((100vw - var(--content-max-width)) / 2));
   background: var(--forest-deep);
   color: #f4fbf7;
   box-shadow: 0 3px 14px rgba(8, 61, 46, 0.12);
@@ -130,7 +131,7 @@ a {
 }
 
 .content {
-  width: min(1000px, calc(100% - 2rem));
+  width: min(var(--content-max-width), calc(100% - 2rem));
   margin: 0 auto;
   padding: 2rem 0 3rem;
 }

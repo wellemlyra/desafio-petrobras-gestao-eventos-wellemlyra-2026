@@ -1,3 +1,24 @@
 :host {
   display: block;
 }
+
+.form-actions .cancel-button,
+.form-actions .save-button {
+  min-height: 40px;
+  padding-inline: 1rem;
+  border-radius: 12px;
+}
+
+.form-actions .cancel-button {
+  --mdc-outlined-button-container-shape: 12px;
+  --mdc-outlined-button-outline-color: var(--line);
+  color: var(--forest-deep);
+}
+
+.form-actions .cancel-button:hover {
+  background: #f3f8f5;
+}
+
+.form-actions .save-button {
+  --mdc-filled-button-container-shape: 12px;
+}

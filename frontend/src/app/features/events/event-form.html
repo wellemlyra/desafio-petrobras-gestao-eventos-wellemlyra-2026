@@ -19,7 +19,7 @@
   }
 
   <form class="panel form-grid" [formGroup]="form" (ngSubmit)="submit()" novalidate>
-    <mat-form-field appearance="outline" class="span-2">
+    <mat-form-field appearance="outline" floatLabel="always" class="span-2">
       <mat-label>Título</mat-label>
       <input matInput formControlName="title" maxlength="100" autocomplete="off">
       <mat-hint align="end">{{ form.controls.title.value.length }}/100</mat-hint>
@@ -28,15 +28,15 @@
       }
     </mat-form-field>
 
-    <mat-form-field appearance="outline">
+    <mat-form-field appearance="outline" floatLabel="always">
       <mat-label>Data e hora</mat-label>
-      <input matInput type="datetime-local" formControlName="eventDateTime" [min]="minDateTime">
+      <input matInput type="datetime-local" step="60" formControlName="eventDateTime" [min]="minDateTime">
       @if (fieldMessage('eventDateTime'); as message) {
         <mat-error>{{ message }}</mat-error>
       }
     </mat-form-field>
 
-    <mat-form-field appearance="outline">
+    <mat-form-field appearance="outline" floatLabel="always">
       <mat-label>Local</mat-label>
       <input matInput formControlName="location" maxlength="200" autocomplete="off">
       @if (fieldMessage('location'); as message) {
@@ -44,7 +44,7 @@
       }
     </mat-form-field>
 
-    <mat-form-field appearance="outline" class="span-2">
+    <mat-form-field appearance="outline" floatLabel="always" class="span-2">
       <mat-label>Descrição</mat-label>
       <textarea matInput formControlName="description" rows="5" maxlength="1000"></textarea>
       <mat-hint align="end">{{ form.controls.description.value.length }}/1000</mat-hint>
@@ -54,8 +54,8 @@
     </mat-form-field>
 
     <div class="form-actions span-2">
-      <a matButton routerLink="/events">Cancelar</a>
-      <button matButton="filled" type="submit" [disabled]="saving()">
+      <a class="cancel-button" matButton="outlined" routerLink="/events">Cancelar</a>
+      <button class="save-button" matButton="filled" type="submit" [disabled]="saving()">
         {{ saving() ? 'Salvando...' : 'Salvar' }}
       </button>
     </div>
