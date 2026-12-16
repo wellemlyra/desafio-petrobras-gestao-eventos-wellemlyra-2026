@@ -39,6 +39,7 @@ export class EventForm {
   protected readonly saving = signal(false);
   protected readonly missing = signal(false);
   protected readonly banner = signal<string | null>(null);
+  protected readonly submitAttempted = signal(false);
 
   constructor() {
     const rawId = this.route.snapshot.paramMap.get('id');
@@ -75,7 +76,7 @@ export class EventForm {
 
   protected fieldMessage(name: 'title' | 'description' | 'eventDateTime' | 'location'): string | null {
     const control = this.form.controls[name];
-    if (!control.touched && !control.dirty) {
+    if (!this.submitAttempted() && !control.touched && !control.dirty) {
       return null;
     }
     if (control.hasError('required')) {
@@ -112,6 +113,7 @@ export class EventForm {
 
   submit(): void {
     this.banner.set(null);
+    this.submitAttempted.set(true);
     this.form.markAllAsTouched();
     if (this.form.invalid || this.saving()) {
       return;

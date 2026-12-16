@@ -20,6 +20,9 @@
   @if (banner()) {
     <p class="banner" role="alert">{{ banner() }}</p>
   }
+  @if (submitAttempted() && form.invalid) {
+    <p class="validation-summary" role="status">Revise os campos destacados antes de salvar.</p>
+  }
 
   <form class="panel form-grid" [formGroup]="form" (ngSubmit)="submit()" novalidate>
     <mat-form-field appearance="outline" floatLabel="always" class="span-2">
