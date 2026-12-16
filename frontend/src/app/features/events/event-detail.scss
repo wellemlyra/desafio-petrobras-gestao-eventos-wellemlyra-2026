@@ -154,18 +154,21 @@
   white-space: nowrap;
 }
 
-.delete-action {
-  --mdc-outlined-button-outline-color: #cbb7b3;
-  color: #713b35 !important;
-  min-width: 0;
-  padding-inline: 0.65rem;
+.event-actions-trigger {
+  flex: 0 0 auto;
+  color: #52685e;
   border-radius: 999px;
-  transition: background-color 140ms ease, border-color 140ms ease;
+  transition: color 140ms ease, background-color 140ms ease;
 }
 
-.delete-action:hover {
-  --mdc-outlined-button-outline-color: #a77b74;
-  background: rgba(141, 43, 43, 0.09) !important;
+.event-actions-trigger:hover {
+  color: var(--forest-deep);
+  background: rgba(11, 110, 79, 0.1);
+}
+
+.event-actions-trigger:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
 }
 
 .meta {

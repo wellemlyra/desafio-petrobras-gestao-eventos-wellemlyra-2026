@@ -19,10 +19,20 @@
               <mat-icon aria-hidden="true">edit</mat-icon>
               Editar evento
             </a>
-            <button class="delete-action" matButton="outlined" type="button" (click)="confirmDelete()">
-              <mat-icon aria-hidden="true">delete</mat-icon>
-              Excluir
+            <button
+              class="event-actions-trigger"
+              matIconButton
+              type="button"
+              [matMenuTriggerFor]="eventActions"
+              aria-label="Mais ações do evento">
+              <mat-icon>more_vert</mat-icon>
             </button>
+            <mat-menu #eventActions="matMenu">
+              <button mat-menu-item type="button" (click)="confirmDelete()">
+                <mat-icon aria-hidden="true">delete</mat-icon>
+                <span>Excluir evento</span>
+              </button>
+            </mat-menu>
           </div>
         </div>
       </header>
